@@ -1,0 +1,34 @@
+{
+  "provider": "carddav",
+  "source_account_id": "carddav:fixture",
+  "supports_delta": true,
+  "supports_etag": true,
+  "address_books": [
+    {
+      "address_book_id": "default",
+      "display_name": "Default CardDAV",
+      "cursor_kind": "webdav_sync_token",
+      "full_cursor": "http://calendarserver.org/ns/sync-token/1",
+      "records": [
+        {
+          "remote_id": "/addressbooks/user/default/card-1.vcf",
+          "remote_version": "etag-c-1",
+          "raw_payload_type": "text/vcard",
+          "raw_payload": "BEGIN:VCARD\nVERSION:4.0\nFN:Mary Jackson\nEMAIL:mary@example.test\nEND:VCARD\n",
+          "provider_metadata": {"href": "/addressbooks/user/default/card-1.vcf"}
+        }
+      ],
+      "delta": {
+        "new_cursor": "http://calendarserver.org/ns/sync-token/2",
+        "records": [],
+        "deletions": [
+          {
+            "remote_id": "/addressbooks/user/default/card-old.vcf",
+            "remote_version": "etag-c-old",
+            "provider_metadata": {"href": "/addressbooks/user/default/card-old.vcf"}
+          }
+        ]
+      }
+    }
+  ]
+}

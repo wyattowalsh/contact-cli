@@ -1,0 +1,47 @@
+{
+  "provider": "google",
+  "source_account_id": "google:fixture",
+  "supports_delta": true,
+  "supports_etag": true,
+  "address_books": [
+    {
+      "address_book_id": "my-contacts",
+      "display_name": "My Contacts",
+      "cursor_kind": "google_sync_token",
+      "full_cursor": "google-full-token-1",
+      "expired_cursors": ["expired-token"],
+      "records": [
+        {
+          "remote_id": "people/c1",
+          "remote_version": "etag-g-1",
+          "raw_payload_type": "application/vnd.google.people+json",
+          "raw_payload": {
+            "resourceName": "people/c1",
+            "etag": "etag-g-1",
+            "names": [{"displayName": "Ada Lovelace"}],
+            "emailAddresses": [{"value": "ada@example.test"}]
+          },
+          "provider_metadata": {"membership": "myContacts"}
+        }
+      ],
+      "delta": {
+        "new_cursor": "google-delta-token-2",
+        "records": [
+          {
+            "remote_id": "people/c2",
+            "remote_version": "etag-g-2",
+            "raw_payload_type": "application/vnd.google.people+json",
+            "raw_payload": {
+              "resourceName": "people/c2",
+              "etag": "etag-g-2",
+              "names": [{"displayName": "Grace Hopper"}],
+              "emailAddresses": [{"value": "grace@example.test"}]
+            },
+            "provider_metadata": {"membership": "myContacts"}
+          }
+        ],
+        "deletions": [{"remote_id": "people/deleted", "remote_version": "etag-old"}]
+      }
+    }
+  ]
+}

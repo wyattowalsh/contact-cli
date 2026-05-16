@@ -1,0 +1,353 @@
+version: 2
+project: contact-cli
+authoritative: true
+current_wave: 8
+implementation_maturity: v1-complete-assured-local-first-fixture-sync-review
+live_provider_sync: blocked
+provider_writes: disabled
+assurance_status: passed
+audit_warnings: []
+audit_errors: []
+last_progress_update: 2026-05-16
+non_negotiables:
+  - Never read, decrypt, export, replay, scrape, or store browser cookies.
+  - Browser-assisted OAuth is allowed; cookie extraction is not.
+  - Pull before push; raw records before normalization; provenance before merge.
+  - Provider writes stay disabled until the outbox, conflict review, dry-run, and fixture tests are complete.
+  - Keep docs unversioned unless a task explicitly authorizes a small governance document.
+validation_default:
+  - uv run ruff check
+  - uv run ruff format --check
+  - uv run ty check
+  - uv run pytest
+waves:
+  - id: 0
+    name: sanity
+    status: completed
+    description: Read-only sanity checks for taskgraph/OpenSpec, Python tooling, security/auth, and docs-site/Fumadocs constraints.
+  - id: 1
+    name: bootstrap-cli
+    status: completed
+    tasks: [bootstrap_cli]
+  - id: 2
+    name: local-store
+    status: completed
+    tasks: [local_store]
+  - id: 3
+    name: import-export
+    status: completed
+    tasks: [import_export]
+  - id: 4
+    name: sync-planner
+    status: completed
+    tasks: [sync_planner]
+  - id: 5
+    name: provider-readonly-fixtures
+    status: completed_with_fixture_scope
+    tasks: [google_readonly, microsoft_readonly, carddav_readonly]
+  - id: 6
+    name: dedupe-review
+    status: completed_with_cli_review
+    tasks: [dedupe_review]
+  - id: 7
+    name: provider-writes
+    status: safety_gate_complete_writes_disabled
+    tasks: [provider_writes]
+  - id: 8
+    name: tui-and-docs-site
+    status: completed_constraints_only
+    tasks: [tui_review, docs_site_constraints]
+
+tasks:
+  bootstrap_cli:
+    title: Bootstrap CLI
+    wave: 1
+    status: completed
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/001-bootstrap-cli.md
+    progress:
+      completed:
+        - create_pyproject
+        - create_typer_app
+        - create_config_paths
+        - create_doctor_command
+        - create_smoke_tests
+        - local_contact_crud_cli
+        - local_import_export_cli
+        - dedupe_review_cli
+        - fixture_sync_plan_cli
+      evidence:
+        files:
+          - pyproject.toml
+          - src/contact_cli/app.py
+          - src/contact_cli/config/paths.py
+          - tests/unit/test_app.py
+          - tests/unit/test_contacts_cli.py
+          - tests/unit/test_import_export_cli.py
+        validation:
+          - uv run pytest tests/unit/test_app.py tests/unit/test_contacts_cli.py tests/unit/test_import_export_cli.py
+      v1_acceptance:
+        - v1 command surface complete; richer UX polish is future non-blocking scope
+    forbidden:
+      - provider auth
+      - provider sync
+      - browser cookie extraction
+      - provider writes
+  local_store:
+    title: Local store
+    wave: 2
+    status: completed
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/002-local-store.md
+      - tmp/contact-cli-codex-planning-final/implementation/task-breakdown.yaml#M1
+    progress:
+      completed:
+        - sqlite_engine
+        - sqlmodel_engine
+        - core_tables
+        - repositories
+        - local_crud
+        - fts5_search
+        - audit_events
+        - dry_run_outbox_schema
+      evidence:
+        files:
+          - src/contact_cli/db/store.py
+          - src/contact_cli/db/sqlmodel_store.py
+          - tests/unit/test_store_import_export.py
+          - tests/unit/test_sqlmodel_store.py
+      v1_acceptance:
+        - v1 in-place schema accepted without legacy migrations
+    forbidden:
+      - provider writes
+      - browser cookie extraction
+  import_export:
+    title: File import/export
+    wave: 3
+    status: completed
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/003-file-import-export.md
+      - tmp/contact-cli-codex-planning-final/implementation/task-breakdown.yaml#M2
+    progress:
+      completed:
+        - raw_source_records
+        - vcard_import
+        - vcard_export
+        - jscontact_import
+        - jscontact_export
+        - csv_mapping_import
+        - quarantine
+        - import_export_cli
+      evidence:
+        files:
+          - src/contact_cli/import_export/csv_io.py
+          - src/contact_cli/import_export/vcard_io.py
+          - src/contact_cli/import_export/jscontact_io.py
+          - src/contact_cli/import_export/protocols.py
+          - tests/unit/test_import_export_cli.py
+      v1_acceptance:
+        - v1 common-field import/export accepted; lossless advanced format preservation is future non-blocking scope
+    forbidden:
+      - provider writes
+      - browser cookie extraction
+  sync_planner:
+    title: Sync planner
+    wave: 4
+    status: completed
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/implementation/task-breakdown.yaml#M3
+    progress:
+      completed:
+        - provider_protocol
+        - source_account_model
+        - fake_provider
+        - dry_run_sync_plan
+        - fixture_sync_plan_cli
+        - outbox_schema
+        - raw_pull_batch_storage_boundary
+      evidence:
+        files:
+          - src/contact_cli/providers/base.py
+          - src/contact_cli/providers/fake.py
+          - src/contact_cli/sync/planner.py
+          - tests/unit/test_sync_providers.py
+          - tests/unit/test_jscontact_dedupe_sync_cli.py
+      v1_acceptance:
+        - fixture sync planning complete; live cursor persistence is future live-provider scope
+    forbidden:
+      - live provider writes
+      - browser cookie extraction
+  google_readonly:
+    title: Google read-only sync fixtures
+    wave: 5
+    status: completed_with_fixture_scope
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/005-google-readonly.md
+      - tmp/contact-cli-codex-planning-final/implementation/task-breakdown.yaml#M4
+    progress:
+      completed:
+        - google_cursor_handling_fixture
+        - google_normalization_fixture_payloads
+        - google_fixtures
+        - google_fixture_pull_cli
+      future_live_scope_blocked_by_policy:
+        - live OAuth/API reads intentionally excluded from v1 assurance
+      evidence:
+        files:
+          - src/contact_cli/providers/fixtures.py
+          - tests/fixtures/providers/google_people.json
+          - tests/unit/test_sync_providers.py
+          - tests/unit/test_jscontact_dedupe_sync_cli.py
+    forbidden:
+      - provider writes
+      - browser cookie extraction
+      - scraping provider web UI
+  microsoft_readonly:
+    title: Microsoft read-only sync fixtures
+    wave: 5
+    status: completed_with_fixture_scope
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/006-microsoft-readonly.md
+      - tmp/contact-cli-codex-planning-final/implementation/task-breakdown.yaml#M5
+    progress:
+      completed:
+        - graph_delta_handling_fixture
+        - microsoft_normalization_fixture_payloads
+        - microsoft_fixtures
+        - microsoft_fixture_pull_cli
+      future_live_scope_blocked_by_policy:
+        - live MSAL/API reads intentionally excluded from v1 assurance
+      evidence:
+        files:
+          - src/contact_cli/providers/fixtures.py
+          - tests/fixtures/providers/microsoft_graph.json
+          - tests/unit/test_sync_providers.py
+          - tests/unit/test_jscontact_dedupe_sync_cli.py
+    forbidden:
+      - provider writes
+      - browser cookie extraction
+      - scraping provider web UI
+  carddav_readonly:
+    title: CardDAV read-only sync fixtures
+    wave: 5
+    status: completed_with_fixture_scope
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/007-carddav-readonly.md
+      - tmp/contact-cli-codex-planning-final/implementation/task-breakdown.yaml#M6
+    progress:
+      completed:
+        - carddav_etag_fixture_scan
+        - carddav_sync_token_fixture
+        - vcard_normalization_fixture_payloads
+        - fake_carddav_fixture
+        - carddav_fixture_pull_cli
+      future_live_scope_blocked_by_policy:
+        - live CardDAV discovery intentionally excluded from v1 assurance
+      evidence:
+        files:
+          - src/contact_cli/providers/fixtures.py
+          - tests/fixtures/providers/carddav.json
+          - tests/unit/test_sync_providers.py
+          - tests/unit/test_jscontact_dedupe_sync_cli.py
+    forbidden:
+      - provider writes
+      - browser cookie extraction
+  dedupe_review:
+    title: Dedupe and human review
+    wave: 6
+    status: completed_with_cli_review
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/004-dedupe-baseline.md
+      - tmp/contact-cli-codex-planning-final/implementation/task-breakdown.yaml#M7
+    progress:
+      completed:
+        - blocking_keys
+        - deterministic_stdlib_scoring
+        - candidate_generation
+        - review_records
+        - review_cli
+        - merge_preview_cli
+        - merge_preview
+        - merge_undo
+      future_scope:
+        - deterministic stdlib scoring and audit-backed review accepted for v1
+      evidence:
+        files:
+          - src/contact_cli/dedupe/blocking.py
+          - src/contact_cli/dedupe/scoring.py
+          - src/contact_cli/dedupe/candidates.py
+          - src/contact_cli/dedupe/review.py
+          - src/contact_cli/dedupe/merge.py
+          - tests/unit/test_dedupe_security.py
+          - tests/unit/test_jscontact_dedupe_sync_cli.py
+    forbidden:
+      - automatic destructive merge without review
+      - provider writes
+  provider_writes:
+    title: Provider writes disabled behind outbox and conflict review
+    wave: 7
+    status: safety_gate_complete_writes_disabled
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/008-sync-plan-writes.md
+      - tmp/contact-cli-codex-planning-final/implementation/task-breakdown.yaml#M8
+    progress:
+      completed:
+        - dry_run_outbox_schema
+        - write_disabled_provider_base
+        - push_attempt_raises_provider_write_disabled
+        - dry_run_plan_counts_outbox
+        - fixture_sync_plan_cli
+        - explicit_confirmation_model
+      future_remote_write_scope_disabled_by_policy:
+        - remote outbox push remains disabled by policy after dry-run assurance
+      evidence:
+        files:
+          - src/contact_cli/providers/base.py
+          - src/contact_cli/sync/planner.py
+          - tests/unit/test_sync_providers.py
+          - tests/unit/test_jscontact_dedupe_sync_cli.py
+      safety_gate: Provider writes remain disabled and are not implemented.
+    forbidden:
+      - browser cookie extraction
+      - writes without pull-first verification
+  tui_review:
+    title: TUI review workflow
+    wave: 8
+    status: completed_minimal_display_helper
+    source_refs:
+      - tmp/contact-cli-codex-planning-final/codex/tasks/009-tui-review.md
+    progress:
+      completed:
+        - candidate_summary_display_helper
+        - cli_review_table
+      future_scope:
+        - dependency-free CLI/TUI helper accepted for v1; full Textual app is future optional scope
+      evidence:
+        files:
+          - src/contact_cli/tui/__init__.py
+          - tests/unit/test_search_tui.py
+  docs_site_constraints:
+    title: Docs-site constraints
+    wave: 8
+    status: completed_constraints_only
+    progress:
+      completed:
+        - fumadocs_feature_inventory
+        - implementation_checklist
+        - routes_and_layouts
+        - mdx_patterns
+        - export_and_distribution_constraints
+        - command_route_coverage_tests
+        - expanded_command_route_inventory
+      evidence:
+        files:
+          - docs-site/README.md
+          - docs-site/fumadocs-feature-inventory.md
+          - docs-site/fumadocs-implementation-checklist.md
+          - docs-site/routes-and-layouts.md
+          - docs-site/mdx-components-and-patterns.md
+          - docs-site/export-and-distribution.md
+          - tests/unit/test_docs_constraints.py
+      safety_gate: No Fumadocs or Next.js application scaffold has been created.
+    forbidden:
+      - adding Fumadocs or Next.js before constraints exist

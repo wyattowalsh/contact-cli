@@ -1,0 +1,46 @@
+[project]
+name = "contact-cli"
+version = "0.1.0"
+description = "Local-first contacts and relationship graph CLI"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "rich>=14.0.0",
+  "sqlmodel>=0.0.27",
+  "typer>=0.16.0",
+]
+
+[project.scripts]
+ct = "contact_cli.app:app"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--strict-markers"
+markers = [
+  "integration: provider fake or live integration tests",
+  "slow: slow tests",
+  "native: OS-native helper tests",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=9.0.3",
+  "ruff>=0.14.6",
+  "ty>=0.0.1a23",
+]

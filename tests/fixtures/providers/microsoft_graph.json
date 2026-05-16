@@ -1,0 +1,33 @@
+{
+  "provider": "microsoft",
+  "source_account_id": "microsoft:fixture",
+  "supports_delta": true,
+  "supports_etag": true,
+  "address_books": [
+    {
+      "address_book_id": "contacts-folder",
+      "display_name": "Contacts",
+      "cursor_kind": "odata_delta_link",
+      "full_cursor": "https://graph.example.test/delta?$deltatoken=full",
+      "records": [
+        {
+          "remote_id": "ms-1",
+          "remote_version": "change-key-1",
+          "raw_payload_type": "application/vnd.microsoft.graph.contact+json",
+          "raw_payload": {
+            "id": "ms-1",
+            "changeKey": "change-key-1",
+            "displayName": "Katherine Johnson",
+            "emailAddresses": [{"address": "katherine@example.test"}]
+          },
+          "provider_metadata": {"folderId": "contacts-folder"}
+        }
+      ],
+      "delta": {
+        "new_cursor": "https://graph.example.test/delta?$deltatoken=next",
+        "records": [],
+        "deletions": [{"remote_id": "ms-old", "remote_version": "change-key-old"}]
+      }
+    }
+  ]
+}

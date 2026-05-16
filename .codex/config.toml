@@ -1,0 +1,18 @@
+project = "contact-cli"
+taskgraph = "TASKGRAPH.yaml"
+root_instructions = "AGENTS.md"
+active_task_pattern = "codex/tasks/*.md"
+
+[execution]
+wave_mode = true
+validation_default = [
+  "uv run ruff check",
+  "uv run ruff format --check",
+  "uv run ty check",
+  "uv run pytest",
+]
+
+[policy]
+no_browser_cookie_extraction = true
+provider_writes_enabled = false
+docs_versioning = false
