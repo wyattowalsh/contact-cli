@@ -1,0 +1,423 @@
+{
+  "recommendations": [
+    {
+      "table": "contact_points",
+      "columns": [
+        "kind",
+        "normalized_value",
+        "deleted_at"
+      ],
+      "type": "B-tree",
+      "rationale": "Covers WHERE clause on kind, normalized_value, deleted_at (point_lookup)",
+      "estimated_impact": "medium",
+      "write_overhead": "medium"
+    }
+  ],
+  "existing_indexes": [
+    {
+      "table": "source_accounts",
+      "name": "pk_source_accounts",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "source_accounts",
+      "name": "uq_source_accounts_provider_account_label",
+      "columns": [
+        "provider",
+        "account_label"
+      ]
+    },
+    {
+      "table": "address_books",
+      "name": "pk_address_books",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "address_books",
+      "name": "uq_address_books_source_account_id_remote_id",
+      "columns": [
+        "source_account_id",
+        "remote_id"
+      ]
+    },
+    {
+      "table": "sync_runs",
+      "name": "pk_sync_runs",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "sync_states",
+      "name": "pk_sync_states",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "sync_states",
+      "name": "uq_sync_states_source_account_id_address_book_id_cursor_type",
+      "columns": [
+        "source_account_id",
+        "address_book_id",
+        "cursor_type"
+      ]
+    },
+    {
+      "table": "source_records",
+      "name": "pk_source_records",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "source_records",
+      "name": "uq_source_records_source_account_id_address_book_id_remote_id",
+      "columns": [
+        "source_account_id",
+        "address_book_id",
+        "remote_id"
+      ]
+    },
+    {
+      "table": "canonical_people",
+      "name": "pk_canonical_people",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "person_names",
+      "name": "pk_person_names",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "contact_points",
+      "name": "pk_contact_points",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "identity_claims",
+      "name": "pk_identity_claims",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "identity_claims",
+      "name": "uq_identity_claims_kind_provider_normalized_value",
+      "columns": [
+        "kind",
+        "provider",
+        "normalized_value"
+      ]
+    },
+    {
+      "table": "organizations",
+      "name": "pk_organizations",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "organizations",
+      "name": "uq_organizations_normalized_name_domain",
+      "columns": [
+        "normalized_name",
+        "domain"
+      ]
+    },
+    {
+      "table": "organization_memberships",
+      "name": "pk_organization_memberships",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "relationship_edges",
+      "name": "pk_relationship_edges",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "notes",
+      "name": "pk_notes",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "interactions",
+      "name": "pk_interactions",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "tags",
+      "name": "pk_tags",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "person_tags",
+      "name": "pk_person_tags",
+      "columns": [
+        "person_id",
+        "tag_id"
+      ]
+    },
+    {
+      "table": "field_provenance",
+      "name": "pk_field_provenance",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "field_provenance",
+      "name": "uq_field_provenance_entity_type_entity_id_field_path_source_record_id_value_hash",
+      "columns": [
+        "entity_type",
+        "entity_id",
+        "field_path",
+        "source_record_id",
+        "value_hash"
+      ]
+    },
+    {
+      "table": "dedupe_candidates",
+      "name": "pk_dedupe_candidates",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "merge_decisions",
+      "name": "pk_merge_decisions",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "conflicts",
+      "name": "pk_conflicts",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "outbound_mutations",
+      "name": "pk_outbound_mutations",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "quarantine_records",
+      "name": "pk_quarantine_records",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "audit_events",
+      "name": "pk_audit_events",
+      "columns": [
+        "id"
+      ]
+    },
+    {
+      "table": "search_documents",
+      "name": "pk_search_documents",
+      "columns": [
+        "person_id"
+      ]
+    },
+    {
+      "table": "source_accounts",
+      "name": "idx_source_accounts_provider_label",
+      "columns": [
+        "provider",
+        "account_label"
+      ]
+    },
+    {
+      "table": "address_books",
+      "name": "idx_address_books_source",
+      "columns": [
+        "source_account_id"
+      ]
+    },
+    {
+      "table": "source_records",
+      "name": "idx_source_records_remote",
+      "columns": [
+        "source_account_id",
+        "address_book_id",
+        "remote_id"
+      ]
+    },
+    {
+      "table": "source_records",
+      "name": "idx_source_records_hash",
+      "columns": [
+        "raw_hash"
+      ]
+    },
+    {
+      "table": "sync_runs",
+      "name": "idx_sync_runs_source_started",
+      "columns": [
+        "source_account_id",
+        "started_at"
+      ]
+    },
+    {
+      "table": "sync_states",
+      "name": "idx_sync_states_source_book",
+      "columns": [
+        "source_account_id",
+        "address_book_id",
+        "cursor_type"
+      ]
+    },
+    {
+      "table": "canonical_people",
+      "name": "idx_people_sort_name",
+      "columns": [
+        "sort_name"
+      ]
+    },
+    {
+      "table": "contact_points",
+      "name": "idx_contact_points_normalized",
+      "columns": [
+        "kind",
+        "normalized_value"
+      ]
+    },
+    {
+      "table": "identity_claims",
+      "name": "idx_identity_claims_normalized",
+      "columns": [
+        "kind",
+        "provider",
+        "normalized_value"
+      ]
+    },
+    {
+      "table": "organizations",
+      "name": "idx_orgs_normalized",
+      "columns": [
+        "normalized_name"
+      ]
+    },
+    {
+      "table": "organization_memberships",
+      "name": "idx_memberships_person",
+      "columns": [
+        "person_id",
+        "current"
+      ]
+    },
+    {
+      "table": "relationship_edges",
+      "name": "idx_relationship_subject",
+      "columns": [
+        "subject_person_id",
+        "relationship_kind"
+      ]
+    },
+    {
+      "table": "notes",
+      "name": "idx_notes_person",
+      "columns": [
+        "person_id",
+        "updated_at"
+      ]
+    },
+    {
+      "table": "interactions",
+      "name": "idx_interactions_person_time",
+      "columns": [
+        "person_id",
+        "occurred_at"
+      ]
+    },
+    {
+      "table": "field_provenance",
+      "name": "idx_field_provenance_entity",
+      "columns": [
+        "entity_type",
+        "entity_id",
+        "field_path"
+      ]
+    },
+    {
+      "table": "dedupe_candidates",
+      "name": "idx_dedupe_status_score",
+      "columns": [
+        "status",
+        "score"
+      ]
+    },
+    {
+      "table": "conflicts",
+      "name": "idx_conflicts_status",
+      "columns": [
+        "status",
+        "created_at"
+      ]
+    },
+    {
+      "table": "outbound_mutations",
+      "name": "idx_outbound_status",
+      "columns": [
+        "status",
+        "risk",
+        "created_at"
+      ]
+    },
+    {
+      "table": "quarantine_records",
+      "name": "idx_quarantine_stage",
+      "columns": [
+        "stage",
+        "created_at"
+      ]
+    },
+    {
+      "table": "audit_events",
+      "name": "idx_audit_events_created",
+      "columns": [
+        "created_at"
+      ]
+    },
+    {
+      "table": "audit_events",
+      "name": "idx_audit_events_entity",
+      "columns": [
+        "entity_type",
+        "entity_id",
+        "created_at"
+      ]
+    }
+  ],
+  "coverage": {
+    "total_patterns": 8,
+    "covered": 7,
+    "uncovered": 1
+  }
+}

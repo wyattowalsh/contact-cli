@@ -1,0 +1,16 @@
+{
+  "name": "contact-cli-codex-planning-final",
+  "generated_for": "ultimate contacts management CLI planning docs",
+  "date": "2026-05-15",
+  "command": "ct",
+  "package": "contact_cli",
+  "principles": [
+    "Local-first canonical person graph",
+    "Browser-assisted auth, no cookie extraction",
+    "Raw source records before normalization",
+    "Read-only sync before bidirectional writes",
+    "Progressive disclosure for Codex/AGENTS.md"
+  ],
+  "file_count": 132,
+  "start_here": "START_HERE.md"
+}

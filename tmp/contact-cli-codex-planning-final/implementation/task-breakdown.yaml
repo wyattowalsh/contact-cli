@@ -1,0 +1,86 @@
+project: contact-cli
+current_date: 2026-05-15
+milestones:
+  - id: M0
+    name: bootstrap
+    tasks:
+      - create_pyproject
+      - create_typer_app
+      - create_config_paths
+      - create_doctor_command
+      - create_smoke_tests
+    forbidden:
+      - provider_sync
+      - browser_cookie_extraction
+  - id: M1
+    name: local_store
+    tasks:
+      - sqlite_engine
+      - alembic_init
+      - core_tables
+      - repositories
+      - local_crud
+      - fts5_search
+      - audit_events
+  - id: M2
+    name: import_export
+    tasks:
+      - raw_source_records
+      - vcard_import
+      - vcard_export
+      - csv_mapping_import
+      - quarantine
+  - id: M3
+    name: sync_planner
+    tasks:
+      - provider_protocol
+      - source_account_commands
+      - sync_state_tables
+      - fake_provider
+      - dry_run_sync_plan
+      - outbox_schema
+  - id: M4
+    name: google_read
+    tasks:
+      - oauth_pkce
+      - people_api_read
+      - google_cursor_handling
+      - google_normalization
+      - google_fixtures
+  - id: M5
+    name: microsoft_read
+    tasks:
+      - msal_auth
+      - graph_contacts_read
+      - graph_delta_handling
+      - microsoft_normalization
+      - microsoft_fixtures
+  - id: M6
+    name: carddav_read
+    tasks:
+      - carddav_discovery
+      - carddav_etag_scan
+      - carddav_sync_token
+      - vcard_normalization
+      - fake_carddav_server
+  - id: M7
+    name: dedupe_review
+    tasks:
+      - blocking_keys
+      - rapidfuzz_scoring
+      - candidates_table
+      - review_cli
+      - merge_undo
+  - id: M8
+    name: provider_writes
+    tasks:
+      - outbox_push_engine
+      - google_writes
+      - microsoft_writes
+      - carddav_writes
+      - conflict_review
+validation_default:
+  - uv run ruff check
+  - uv run ruff format
+  - uv run ty check
+  - uv run pytest

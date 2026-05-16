@@ -1,0 +1,2306 @@
+{
+  "tables": [
+    {
+      "name": "source_accounts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "provider",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "account_label",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "account_uid",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "mode",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "auth_ref",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "capabilities_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'{}'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_source_accounts_provider_account_label",
+          "columns": [
+            "provider",
+            "account_label"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_source_accounts_provider_label",
+          "columns": [
+            "provider",
+            "account_label"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "address_books",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "source_account_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "remote_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "display_name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "capabilities_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'{}'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_address_books_source_account_id_remote_id",
+          "columns": [
+            "source_account_id",
+            "remote_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_address_books_source",
+          "columns": [
+            "source_account_id"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "sync_runs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "source_account_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "address_book_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "started_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "completed_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "stats_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'{}'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "error_json",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_sync_runs_source_started",
+          "columns": [
+            "source_account_id",
+            "started_at"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "sync_states",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "source_account_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "address_book_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "cursor_type",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "cursor_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_sync_states_source_account_id_address_book_id_cursor_type",
+          "columns": [
+            "source_account_id",
+            "address_book_id",
+            "cursor_type"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_sync_states_source_book",
+          "columns": [
+            "source_account_id",
+            "address_book_id",
+            "cursor_type"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "source_records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "source_account_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "address_book_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "remote_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "remote_version",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "raw_payload_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "raw_hash",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "normalized_payload_json",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "normalizer_version",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "deleted_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "first_seen_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "last_sync_run_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_source_records_source_account_id_address_book_id_remote_id",
+          "columns": [
+            "source_account_id",
+            "address_book_id",
+            "remote_id"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_source_records_remote",
+          "columns": [
+            "source_account_id",
+            "address_book_id",
+            "remote_id"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_source_records_hash",
+          "columns": [
+            "raw_hash"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "canonical_people",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "display_name",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "sort_name",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "birthday",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "avatar_ref",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "deleted_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_people_sort_name",
+          "columns": [
+            "sort_name"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "person_names",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'primary'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "display_name",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "given_name",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "family_name",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "middle_name",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "prefix",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "suffix",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "normalized_full_name",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "preferred",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "0",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "contact_points",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "value",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "normalized_value",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "preference_rank",
+          "type": "INTEGER",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "verified",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "0",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "deleted_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_contact_points_normalized",
+          "columns": [
+            "kind",
+            "normalized_value"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "identity_claims",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "provider",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "value",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "normalized_value",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "source_record_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_identity_claims_kind_provider_normalized_value",
+          "columns": [
+            "kind",
+            "provider",
+            "normalized_value"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_identity_claims_normalized",
+          "columns": [
+            "kind",
+            "provider",
+            "normalized_value"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "organizations",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "normalized_name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "domain",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_organizations_normalized_name_domain",
+          "columns": [
+            "normalized_name",
+            "domain"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_orgs_normalized",
+          "columns": [
+            "normalized_name"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "organization_memberships",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "organization_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "department",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "start_date",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "end_date",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "current",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "1",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_memberships_person",
+          "columns": [
+            "person_id",
+            "current"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "relationship_edges",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "subject_person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "object_type",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "object_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "relationship_kind",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "confidence",
+          "type": "REAL",
+          "nullable": false,
+          "default": "1.0",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "source",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'manual'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "deleted_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_relationship_subject",
+          "columns": [
+            "subject_person_id",
+            "relationship_kind"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "notes",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "note_kind",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'manual'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "source_record_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "deleted_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_notes_person",
+          "columns": [
+            "person_id",
+            "updated_at"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "interactions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "interaction_kind",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "occurred_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "source_record_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "metadata_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'{}'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_interactions_person_time",
+          "columns": [
+            "person_id",
+            "occurred_at"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "tags",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "UNIQUE"
+          ]
+        },
+        {
+          "name": "normalized_name",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "UNIQUE"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "person_tags",
+      "columns": [
+        {
+          "name": "person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "tag_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [],
+      "foreign_keys": [],
+      "primary_key": [
+        "person_id",
+        "tag_id"
+      ]
+    },
+    {
+      "name": "field_provenance",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "entity_type",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "entity_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "field_path",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "source_record_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "source_field_path",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "value_hash",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "confidence",
+          "type": "REAL",
+          "nullable": false,
+          "default": "1.0",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_field_provenance_entity_type_entity_id_field_path_source_record_id_value_hash",
+          "columns": [
+            "entity_type",
+            "entity_id",
+            "field_path",
+            "source_record_id",
+            "value_hash"
+          ],
+          "unique": true
+        },
+        {
+          "name": "idx_field_provenance_entity",
+          "columns": [
+            "entity_type",
+            "entity_id",
+            "field_path"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "dedupe_candidates",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "left_person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "right_person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "strategy",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "score",
+          "type": "REAL",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "features_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "explanation",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_dedupe_status_score",
+          "columns": [
+            "status",
+            "score"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "merge_decisions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "winner_person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "loser_person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "decision_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "decided_by",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'user'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "decided_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "undone_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        }
+      ],
+      "indexes": [],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "conflicts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "source_account_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "address_book_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "source_record_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "field_path",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "base_value_hash",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "local_value_json",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "remote_value_json",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "resolved_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_conflicts_status",
+          "columns": [
+            "status",
+            "created_at"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "outbound_mutations",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "source_account_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "address_book_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "source_record_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "operation",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "base_remote_version",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "payload_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "risk",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_outbound_status",
+          "columns": [
+            "status",
+            "risk",
+            "created_at"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "quarantine_records",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "source_account_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "address_book_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "source_record_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "stage",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "payload_preview_json",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "retried_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "resolved_at",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_quarantine_stage",
+          "columns": [
+            "stage",
+            "created_at"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "audit_events",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY"
+          ]
+        },
+        {
+          "name": "event_type",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "actor",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'user'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "entity_type",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "entity_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "source_account_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "sync_run_id",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": [
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "reason",
+          "type": "TEXT",
+          "nullable": true,
+          "default": null,
+          "constraints": []
+        },
+        {
+          "name": "details_json",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "'{}'",
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_audit_events_created",
+          "columns": [
+            "created_at"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_audit_events_entity",
+          "columns": [
+            "entity_type",
+            "entity_id",
+            "created_at"
+          ],
+          "unique": false
+        }
+      ],
+      "foreign_keys": [],
+      "primary_key": [
+        "id"
+      ]
+    },
+    {
+      "name": "search_documents",
+      "columns": [
+        {
+          "name": "person_id",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL",
+            "PRIMARY KEY",
+            "REFERENCES"
+          ]
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "constraints": [
+            "NOT NULL"
+          ]
+        }
+      ],
+      "indexes": [],
+      "foreign_keys": [],
+      "primary_key": [
+        "person_id"
+      ]
+    }
+  ],
+  "normalization_level": "3NF",
+  "issues": []
+}
